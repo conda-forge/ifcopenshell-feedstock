@@ -5,6 +5,16 @@ REM From https://github.com/tpaviot/pythonocc-core/blob/master/ci/conda/bld.bat
 set MY_PY_VER=%PY_VER:.=%
 echo MY_PY_VER=%MY_PY_VER%
 
+REM Python >= 3.15 on Windows installs its headers under %PREFIX%\include\python
+REM instead of directly in %PREFIX%\include. CMake's FindPython reads patchlevel.h
+REM from PYTHON_INCLUDE_DIR to detect the Python version, so point it at the
+REM directory that actually contains patchlevel.h.
+if exist "%PREFIX%\include\python\patchlevel.h" (
+  set PY_INCLUDE_DIR=%PREFIX%\include\python
+) else (
+  set PY_INCLUDE_DIR=%PREFIX%\include
+)
+
 set LIBXML2="%LIBRARY_PREFIX%/lib/libxml2.lib"
 
 cmake -G "Ninja" ^
@@ -23,9 +33,10 @@ cmake -G "Ninja" ^
  -D MPFR_LIBRARY_DIR:FILEPATH="%LIBRARY_PREFIX%\lib" ^
  -D COLLADA_SUPPORT=OFF ^
  -D JSON_INCLUDE_DIR="%LIBRARY_PREFIX%\include" ^
- -D PYTHON_INCLUDE_DIR=%PREFIX%\include ^
+ -D PYTHON_INCLUDE_DIR=%PY_INCLUDE_DIR% ^
  -D PYTHON_EXECUTABLE:FILEPATH=%PREFIX%\python.exe ^
  -D PYTHON_LIBRARY:FILEPATH="%PREFIX%"\libs/python%MY_PY_VER%.lib ^
+ -D Python_ROOT_DIR:PATH=%PREFIX% ^
  -D BUILD_IFCPYTHON=ON ^
  -D BUILD_IFCGEOM=ON ^
  -D COLLADA_SUPPORT:BOOL=OFF ^
