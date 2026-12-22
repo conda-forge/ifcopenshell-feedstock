@@ -1,6 +1,6 @@
 context:
   version: "0.9.0post1"
-  build: 3
+  build: 4
 
 recipe:
   name: ifcopenshell-packages
@@ -71,7 +71,7 @@ outputs:
         - nlohmann_json
         - gmp
         - zlib
-        - rocksdb <10.7.5   # Newer versions require c++20
+        - rocksdb
         - zstd
       run:
         - python
@@ -408,6 +408,7 @@ about:
   documentation: https://ifcopenshell.org/
 
 extra:
+  feedstock-name: ifcopenshell
   recipe-maintainers:
     - oursland
     - adrianinsaval

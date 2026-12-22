@@ -36,6 +36,8 @@ python:
 - 3.13.* *_cp313
 python_min:
 - '3.11'
+rocksdb:
+- '11.14'
 target_platform:
 - osx-64
 zip_keys:
@@ -44,4 +46,4 @@ zip_keys:
 zlib:
 - '1'
 zstd:
-- '1.5'
+- '1.6'
