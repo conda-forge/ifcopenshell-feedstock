@@ -408,6 +408,7 @@ about:
   documentation: https://ifcopenshell.org/
 
 extra:
+  feedstock-name: ifcopenshell
   recipe-maintainers:
     - oursland
     - adrianinsaval
