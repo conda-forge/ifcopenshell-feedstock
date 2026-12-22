@@ -71,7 +71,7 @@ outputs:
         - nlohmann_json
         - gmp
         - zlib
-        - rocksdb >=8.9.1
+        - rocksdb
         - zstd
       run:
         - python
